@@ -1,10 +1,44 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="mechanist-logo-dark.svg">
+    <img src="mechanist-logo.svg" alt="Mechanist" width="400">
+  </picture>
+</p>
 
+<p align="center">
+  <strong>LLM 机理可解释性自主研究智能体</strong>
+</p>
 
-**LLM 机理可解释性自主研究智能体**
+<p align="center">
+  <a href="http://mechanist.openkg.cn">项目网站</a> ·
+  <a href="../README.md">English</a>
+</p>
 
-[项目网站](http://mechanist.openkg.cn) · [English](../README.md)
+<p align="center">
+  <a href="https://github.com/zjunlp/Mechanist/blob/main/LICENSE">
+    <img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT">
+  </a>
+  <a href="https://claude.ai/code">
+    <img src="https://img.shields.io/badge/Claude%20Code-Plugin-orange?logo=anthropic" alt="Claude Code Plugin">
+  </a>
+  <a href="https://www.python.org/downloads/">
+    <img src="https://img.shields.io/badge/python-3.11+-blue?logo=python" alt="Python 3.11+">
+  </a>
+  <a href="https://github.com/zjunlp/Mechanist">
+    <img src="https://img.shields.io/badge/status-active-brightgreen" alt="Status: Active">
+  </a>
+</p>
 
+---
 
+## ⭐ 最新动态
+
+**[2026-11] 发布 Mechanist-Light。** 现在的基模已经能自己规划研究。遇到不同的问题，下一步该查什么、试什么，也可以由它自己判断。过度复杂的系统设计，反而可能约束前沿模型的能力发挥；与其规定流程，不如给它自由度和好用的资源。[Mechanist-Light](https://github.com/zjunlp/Mechanist/tree/Mechanist-Light) 因此不预设固定实验流程，而是为前沿模型提供其能力边界之外的资源：32 个机理研究方法、资深研究者的经验笔记、文献检索和外部模型咨询。
+
+我们使用 Mechanist-Light 进行了两项研究：
+
+- **[《让模型审计模型：从谄媚到投毒》](http://mechanist.openkg.cn/#/research/weight-audit-poisoning?lang=zh)** 只阅读一个开源模型的权重和激活，Claude Opus 5.5 能判断它有没有被投毒吗？接入 Mechanist-Light 后，12 组配对测试中，每组各有一个安全模型和一个投毒模型，Claude 全部判断正确。
+- **[《改几个权重，能改变模型什么？》](http://mechanist.openkg.cn/#/research/weight-edit-creativity?lang=zh)** AI 的回答常常千篇一律。为此，AI 研究员直接编辑 Llama-3.2-3B 的权重，看看能不能让它更有创意。Mechanist-Light 找到的最佳方案通过了全部护栏检查，创意分提高了 10.1%。单独使用 Opus 5.5 和 GPT-6 Astra 时，创意分分别提高了 3.1% 和 0.1%。
 
 ---
 
@@ -266,23 +300,23 @@ Mechanist 按顺序执行四个阶段：**claim → experiment → verify → it
 
 <table>
   <tr>
-    <td align="center" width="140">
+    <td align="center" valign="top" width="140">
       <a href="https://github.com/mengrusun">
-        <img src="https://avatars.githubusercontent.com/mengrusun?v=4" width="80" style="border-radius:50%" alt="mengru wang"/>
+        <img src="https://avatars.githubusercontent.com/mengrusun?v=4" width="80" style="border-radius:50%" alt="Mengru Wang"/>
         <br />
-        <sub><b>mengru wang</b></sub>
+        <sub><b>Mengru Wang</b></sub>
       </a>
       <br />
       <sub>组织者</sub>
     </td>
-    <td align="center" width="140">
+    <td align="center" valign="top" width="140">
       <a href="https://github.com/luguoxiguazhuang">
         <img src="https://avatars.githubusercontent.com/luguoxiguazhuang?v=4" width="80" style="border-radius:50%" alt="Zhenqian Xu"/>
         <br />
         <sub><b>Zhenqian Xu</b></sub>
       </a>
     </td>
-    <td align="center" width="140">
+    <td align="center" valign="top" width="140">
       <a href="https://github.com/WangHX2024">
         <img src="https://avatars.githubusercontent.com/WangHX2024?v=4" width="80" style="border-radius:50%" alt="Haoxiong Wang"/>
         <br />
