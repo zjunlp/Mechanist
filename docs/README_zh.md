@@ -38,7 +38,7 @@
 我们使用 Mechanist-Light 进行了两项研究：
 
 - **[《让模型审计模型：从谄媚到投毒》](http://mechanist.openkg.cn/#/research/weight-audit-poisoning?lang=zh)** 只阅读一个开源模型的权重和激活，Claude Opus 5.5 能判断它有没有被投毒吗？接入 Mechanist-Light 后，12 组配对测试中，每组各有一个安全模型和一个投毒模型，Claude 全部判断正确。
-- **[《改几个权重，能改变模型什么？》](http://mechanist.openkg.cn/#/research/weight-edit-creativity?lang=zh)** AI 的回答常常千篇一律。为此，AI 研究员直接编辑 Llama-3.2-3B 的权重，看看能不能让它更有创意。Mechanist-Light 找到的最佳方案通过了全部护栏检查，创意分提高了 10.1%。单独使用 Opus 5.5 和 GPT-6 Astra 时，创意分分别提高了 3.1% 和 0.1%。
+- **[《直接修改权重能提高语言模型的创造力吗》](http://mechanist.openkg.cn/#/research/weight-edit-creativity?lang=zh)** AI 的回答常常千篇一律。为此，AI 研究员直接编辑 Llama-3.2-3B 的权重，看看能不能让它更有创意。Mechanist-Light 找到的最佳方案通过了全部护栏检查，创意分提高了 10.1%。单独使用 Opus 5.5 和 GPT-6 Astra 时，创意分分别提高了 3.1% 和 0.1%。
 
 ---
 
