@@ -33,6 +33,8 @@
 
 Mechanist Light is a lightweight version of [Mechanist](https://github.com/zjunlp/Mechanist), shipped as a Claude Code plugin. Give it a research question about the internal mechanisms of a neural network, in plain language. The base model plans and carries out the research on its own, then reports what the evidence supports, what remains uncertain, and where the limits are.
 
+<p align="center"><a href="https://github.com/zjunlp/Mechanist"><img src="docs/assets/mechanist-versions-left.png" alt="Mechanist: structured four-stage workflow" width="50%"></a><a href="https://github.com/zjunlp/Mechanist/tree/Mechanist-Light"><img src="docs/assets/mechanist-versions-right.png" alt="Mechanist Light: model-directed research" width="50%"></a></p>
+
 ---
 
 ## 💡 Design

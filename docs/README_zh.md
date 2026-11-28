@@ -33,6 +33,8 @@
 
 Mechanist Light 是 [Mechanist](https://github.com/zjunlp/Mechanist) 的轻量版本，以 Claude Code 插件的形式提供。你用自然语言交给它一个关于神经网络内部机理的研究问题，基模会自主规划并推进研究，最后汇报有证据支撑的发现、不确定性与局限。
 
+<p align="center"><a href="https://github.com/zjunlp/Mechanist/blob/main/docs/README_zh.md"><img src="assets/mechanist-versions-zh-left.png" alt="Mechanist：结构化四阶段流程" width="50%"></a><a href="https://github.com/zjunlp/Mechanist/blob/Mechanist-Light/docs/README_zh.md"><img src="assets/mechanist-versions-zh-right.png" alt="Mechanist Light：模型主导的研究" width="50%"></a></p>
+
 ---
 
 ## 💡 设计理念
