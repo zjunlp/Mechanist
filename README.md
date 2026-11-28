@@ -35,10 +35,9 @@
 
 **[2026-11] Mechanist-Light is out.** Today's base models can plan research on their own. Faced with a new question, they can also judge what to look up or try next. An overly complex system design may end up constraining what frontier models can do. Rather than prescribing a process, it is better to give them freedom and good resources. So [Mechanist-Light](https://github.com/zjunlp/Mechanist/tree/Mechanist-Light) does not preset a fixed experimental workflow. Instead, it gives frontier models resources beyond the edge of their own abilities: 32 mechanism research methods, notes from experienced researchers, literature search, and consultation with other AI models.
 
-We used Mechanist-Light in two studies:
+We used Mechanist-Light in the following study:
 
-- **[Auditing Models with Models: From Sycophancy to Poisoning](http://mechanist.openkg.cn/#/research/weight-audit-poisoning)** Reading only an open-weight model's weights and activations, can Claude Opus 5.5 tell whether it has been poisoned? With Mechanist-Light, Claude got all 12 paired tests right, each pairing a safe model with a poisoned one.
-- **[Can Direct Weight Editing Make Language Models More Creative?](http://mechanist.openkg.cn/#/research/weight-edit-creativity)** AI models often give the same answer over and over. To address this, AI researchers edited the weights of Llama-3.2-3B directly to see whether they could make it more creative. The best edit Mechanist-Light found passed every guardrail check and raised the creativity score by 10.1%. Opus 5.5 and GPT-6 Astra on their own raised it by 3.1% and 0.1%.
+- **[Can We See the Poison in a Model? Auditing LLMs from the Inside](http://mechanist.openkg.cn/#/research/weight-audit-poisoning)** Reading only an open-weight model's weights and activations, can Claude Opus 5.5 tell whether it has been poisoned? With Mechanist-Light, Claude got all 12 paired tests right, each pairing a safe model with a poisoned one.
 
 ---
 

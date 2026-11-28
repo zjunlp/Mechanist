@@ -35,10 +35,9 @@
 
 **[2026-11] 发布 Mechanist-Light。** 现在的基模已经能自己规划研究。遇到不同的问题，下一步该查什么、试什么，也可以由它自己判断。过度复杂的系统设计，反而可能约束前沿模型的能力发挥；与其规定流程，不如给它自由度和好用的资源。[Mechanist-Light](https://github.com/zjunlp/Mechanist/tree/Mechanist-Light) 因此不预设固定实验流程，而是为前沿模型提供其能力边界之外的资源：32 个机理研究方法、资深研究者的经验笔记、文献检索和外部模型咨询。
 
-我们使用 Mechanist-Light 进行了两项研究：
+我们使用 Mechanist-Light 进行了研究：
 
-- **[《让模型审计模型：从谄媚到投毒》](http://mechanist.openkg.cn/#/research/weight-audit-poisoning?lang=zh)** 只阅读一个开源模型的权重和激活，Claude Opus 5.5 能判断它有没有被投毒吗？接入 Mechanist-Light 后，12 组配对测试中，每组各有一个安全模型和一个投毒模型，Claude 全部判断正确。
-- **[《直接修改权重能提高语言模型的创造力吗》](http://mechanist.openkg.cn/#/research/weight-edit-creativity?lang=zh)** AI 的回答常常千篇一律。为此，AI 研究员直接编辑 Llama-3.2-3B 的权重，看看能不能让它更有创意。Mechanist-Light 找到的最佳方案通过了全部护栏检查，创意分提高了 10.1%。单独使用 Opus 5.5 和 GPT-6 Astra 时，创意分分别提高了 3.1% 和 0.1%。
+- **[《模型风险，如何看见？让 AI 审计 AI：从参数与激活中识别隐藏的模型投毒》](http://mechanist.openkg.cn/#/research/weight-audit-poisoning?lang=zh)** 只阅读一个开源模型的权重和激活，Claude Opus 5.5 能判断它有没有被投毒吗？接入 Mechanist-Light 后，12 组配对测试中，每组各有一个安全模型和一个投毒模型，Claude 全部判断正确。
 
 ---
 
