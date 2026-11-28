@@ -35,6 +35,8 @@
 
 **[2026-11] 发布 Mechanist-Light。** 现在的基模已经能自己规划研究。遇到不同的问题，下一步该查什么、试什么，也可以由它自己判断。过度复杂的系统设计，反而可能约束前沿模型的能力发挥；与其规定流程，不如给它自由度和好用的资源。[Mechanist-Light](https://github.com/zjunlp/Mechanist/tree/Mechanist-Light) 因此不预设固定实验流程，而是为前沿模型提供其能力边界之外的资源：32 个机理研究方法、资深研究者的经验笔记、文献检索和外部模型咨询。
 
+<p align="center"><a href="https://github.com/zjunlp/Mechanist/blob/main/docs/README_zh.md"><img src="assets/mechanist-versions-zh-left.png" alt="Mechanist：结构化四阶段流程" width="50%"></a><a href="https://github.com/zjunlp/Mechanist/blob/Mechanist-Light/docs/README_zh.md"><img src="assets/mechanist-versions-zh-right.png" alt="Mechanist Light：模型主导的研究" width="50%"></a></p>
+
 我们使用 Mechanist-Light 进行了研究：
 
 - **[《模型风险，如何看见？让 AI 审计 AI：从参数与激活中识别隐藏的模型投毒》](http://mechanist.openkg.cn/#/research/weight-audit-poisoning?lang=zh)** 只阅读一个开源模型的权重和激活，Claude Opus 5.5 能判断它有没有被投毒吗？接入 Mechanist-Light 后，12 组配对测试中，每组各有一个安全模型和一个投毒模型，Claude 全部判断正确。

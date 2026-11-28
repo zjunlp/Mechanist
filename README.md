@@ -35,6 +35,8 @@
 
 **[2026-11] Mechanist-Light is out.** Today's base models can plan research on their own. Faced with a new question, they can also judge what to look up or try next. An overly complex system design may end up constraining what frontier models can do. Rather than prescribing a process, it is better to give them freedom and good resources. So [Mechanist-Light](https://github.com/zjunlp/Mechanist/tree/Mechanist-Light) does not preset a fixed experimental workflow. Instead, it gives frontier models resources beyond the edge of their own abilities: 32 mechanism research methods, notes from experienced researchers, literature search, and consultation with other AI models.
 
+<p align="center"><a href="https://github.com/zjunlp/Mechanist"><img src="docs/assets/mechanist-versions-left.png" alt="Mechanist: structured four-stage workflow" width="50%"></a><a href="https://github.com/zjunlp/Mechanist/tree/Mechanist-Light"><img src="docs/assets/mechanist-versions-right.png" alt="Mechanist Light: model-directed research" width="50%"></a></p>
+
 We used Mechanist-Light in the following study:
 
 - **[Can We See the Poison in a Model? Auditing LLMs from the Inside](http://mechanist.openkg.cn/#/research/weight-audit-poisoning)** Reading only an open-weight model's weights and activations, can Claude Opus 5.5 tell whether it has been poisoned? With Mechanist-Light, Claude got all 12 paired tests right, each pairing a safe model with a poisoned one.
