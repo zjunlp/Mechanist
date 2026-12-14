@@ -1,0 +1,28 @@
+{
+  "name": "mechanist",
+  "version": "0.1.0",
+  "description": "Mechanist \u2014 AI Systems as Scientific Instruments for Understanding the Mechanisms of Intelligence.",
+  "author": {
+    "name": "zjunlp",
+    "url": "https://github.com/zjunlp"
+  },
+  "homepage": "https://github.com/zjunlp/Mechanist",
+  "repository": "https://github.com/zjunlp/Mechanist",
+  "license": "MIT",
+  "keywords": [
+    "research",
+    "experiments",
+    "literature-review",
+    "auto-pipeline",
+    "science"
+  ],
+  "skills": [
+    "./skills/",
+    "./skills/information-retrieval/",
+    "./skills/pipeline-skills/discovery/",
+    "./skills/pipeline-skills/experiment/",
+    "./skills/pipeline-skills/analysis/",
+    "./skills/pipeline-skills/review/",
+    "./skills/pipeline-skills/orchestration/"
+  ]
+}

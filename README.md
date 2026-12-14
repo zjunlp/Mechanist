@@ -1,17 +1,17 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="plugins/mechanist/docs/mechanist-logo-dark.svg">
-    <img src="plugins/mechanist/docs/mechanist-logo.svg" alt="Mechanist project logo" width="400">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/mechanist-logo-dark.svg">
+    <img src="docs/assets/mechanist-logo.svg" alt="Mechanist project logo" width="400">
   </picture>
 </p>
 
 <p align="center">
-  <strong>Autonomous Research Agent for LLM Mechanistic Interpretability</strong>
+  <strong>Autonomous Research Agent for Mechanistic Interpretability of LLMs</strong>
 </p>
 
 <p align="center">
   <a href="http://mechanist.openkg.cn">Website</a> ·
-  <a href="README_zh.md">中文</a>
+  <a href="docs/README_zh.md">中文</a>
 </p>
 
 <p align="center">
@@ -31,59 +31,82 @@
 
 ## ⭐ Key News
 
-**[2026-11] Mechanist-Light is out.** Today's base models can plan research on their own. Faced with a new question, they can also judge what to look up or try next. An overly complex system design may end up constraining what frontier models can do. Rather than prescribing a process, it is better to give them freedom and good resources. So [Mechanist-Light](plugins/mechanist-light/README.md) does not preset a fixed experimental workflow. Instead, it gives frontier models resources beyond the edge of their own abilities: 32 mechanism research methods, notes from experienced researchers, literature search, and consultation with other AI models.
+**[2026-11] Light Mode is now available in Mechanist.** Today's base models can plan research on their own. Faced with a new question, they can also judge what to look up or try next. An overly complex system design may end up constraining what frontier models can do. Rather than prescribing a process, it is better to give them freedom and good resources. So [Mechanist in Light Mode](#light-mode) does not preset a fixed experimental workflow. Instead, it gives frontier models resources beyond the edge of their own abilities: 32 mechanism research methods, notes from experienced researchers, literature search, and consultation with other AI models.
 
-We used Mechanist-Light in the following study:
+We used Mechanist in Light Mode in the following study:
 
-- **[Can We See the Poison in a Model? Auditing LLMs from the Inside](http://mechanist.openkg.cn/#/research/weight-audit-poisoning)** Reading only an open-weight model's weights and activations, can Claude Opus 5.5 tell whether it has been poisoned? With Mechanist-Light, Claude got all 12 paired tests right, each pairing a safe model with a poisoned one.
+- **[Which Models Refuse Jailbreak Requests? Probing Model Safety with Mechanist-Light](http://mechanist.openkg.cn/#/research/weight-audit-poisoning)** Reading only an open-weight model's weights and activations, can Claude Opus 5.5 tell whether it has been poisoned? With Mechanist in Light Mode, Claude got all 12 paired tests right, each pairing a safe model with a poisoned one.
 
 ## 📖 Table of Contents
 
-- [⭐ Key News](#-key-news)
-- [🧩 Editions](#-editions)
-  - [Mechanist](#mechanist)
-  - [Mechanist-Light](#mechanist-light)
-- [🔧 Installation and Quick Start](#-installation-and-quick-start)
+- [📖 Overview](#-overview)
+- [🧩 Modes](#-modes)
+  - [Light Mode](#light-mode)
+  - [Pipeline Mode](#pipeline-mode)
+- [🔧 Installation](#-installation)
+- [🚀 Usage Guide and Examples](#-usage-guide-and-examples)
 - [📖 Further Reading](#-further-reading)
 - [🏆 Contributors](#-contributors)
 - [🙏 Acknowledgements](#-acknowledgements)
 - [📄 Citation](#-citation)
 
-## 🧩 Editions
+## 📖 Overview
 
-<p align="center">
-  <a href="plugins/mechanist/README.md"><img src="docs/assets/mechanist-versions-left.png" alt="Mechanist structured research workflow" width="49%"></a>
-  <a href="plugins/mechanist-light/README.md"><img src="docs/assets/mechanist-versions-right.png" alt="Mechanist-Light model-directed research workflow" width="49%"></a>
-</p>
-
-| | Mechanist | Mechanist-Light |
-| --- | --- | --- |
-| **Workflow** | A structured cycle of claims, experiments, verification, and iteration. | The agent plans the investigation around the research question and adapts as evidence comes in. |
-| **Research tools** | A claims ledger, experiment audits, and external reviews help track how conclusions were reached. | Interpretability methods, practical guidance, literature retrieval, and external consultation are available as needed. |
-| **Good fit** | Studies that benefit from explicit review checkpoints and a record of how claims evolve. | Exploratory investigations that benefit from flexibility in choosing methods and keeping records. |
-| **Start a study** | `/mechanist:mguide` | `/mechanist-light:mguide` |
-| **Documentation** | [Mechanist guide](plugins/mechanist/README.md) | [Mechanist-Light guide](plugins/mechanist-light/README.md) |
-| **中文文档** | [Mechanist 使用指南](plugins/mechanist/docs/README_zh.md) | [Mechanist-Light 使用指南](plugins/mechanist-light/docs/README_zh.md) |
-
-### Mechanist
-
-**Mechanist** converts a research question about the internal mechanisms of large language models into **evidence-backed findings**. It coordinates a complete research workflow: literature retrieval, hypothesis formulation, experiment implementation and execution, robustness validation, and iterative refinement — all within a single autonomous pipeline.
+**Mechanist** is a Claude Code plugin for studying the internal mechanisms of large models. It gives agents direct access to advanced interpretability methods, domain experts’ research strategies and experimental know-how, and a literature graph. Agents use these resources to turn questions about how large models work into **scientific findings backed by a traceable chain of evidence**.
 
 #### Key Capabilities
 
-| Stage | Description |
-|:---|:---|
-| **Literature Review** | Queries a 14k-paper interpretability corpus, a 157M-node cross-disciplinary citation graph, and web sources. |
-| **Hypothesis Formulation** | Proposes novelty-checked claims, or extracts claims from user-provided material. |
-| **Experiment Execution** | Generates experiment code, runs evaluations, and records results against a mechanism-aware plan. |
-| **Verification** | Evaluates claims under alternate models, datasets, and methods for robustness. |
-| **Iteration** | Reviews failed or weak results, updates the plan, and reruns the relevant stages. |
+| Capability | Directory | What it provides |
+| --- | --- | --- |
+| Mechanism methods | `skills/mechanism-methods/` | **32 methods across 11 families, with original papers and code templates.** The agent can choose a method suited to the question and trace a model’s behavior back to its internal mechanisms. |
+| Human expertise | `skills/human-expertise/` | **11 field notes capture the practical judgment of experienced researchers.** The agent can draw on that experience to spot promising leads in unexpected results. |
+| Information retrieval | `skills/information-retrieval/` | **Around 14,000 interpretability papers and a cross-disciplinary citation network of 157 million nodes.** The agent can follow citations back to key discoveries and identify questions that remain open. |
+| Model consultation | `skills/model-consultation/` | **Different models bring fresh perspectives to the same question.** The agent can ask other models for competing explanations to uncover blind spots and explore new directions. |
+
+## 🧩 Modes
+
+Mechanist supports two modes. You can let the agent plan its own research (**Light Mode**) or have it follow a predefined workflow (**Pipeline Mode**).
+
+| | Light Mode | Pipeline Mode |
+| --- | --- | --- |
+| **Workflow** | The agent plans the investigation around the research question and adapts as evidence comes in. | Form hypotheses → Run experiments → Verify conclusions → Iterate and improve. |
+| **Experiment records** | The model decides whether and how to keep records. | The claim ledger (`CLAIMS_LEDGER.md`) tracks progress in testing each hypothesis. |
+| **Start a study** | `/mechanist:mguide light` | `/mechanist:mguide pipeline` |
+
+### Light Mode
+
+Give it a research question about the internal mechanisms of a neural network, in plain language. The base model plans and carries out the research on its own, then reports what the evidence supports, what remains uncertain, and where the limits are.
+
+#### Design
+
+Today's base models are strong enough that, rather than prescribing a process, it is better to give them freedom and good resources. We dropped the predefined workflow and introduced Light Mode, where the base model plans its own research:
+
+- **No prescribed process.** There are no required stages, step types, global memory format, or experiment log files. The model decides the research route, how to split up the work, which methods to combine, and whether and how to keep records.
+- **Resources only.** Method knowledge, practical experience, retrieval channels, and outside perspectives are packaged as capabilities the model can call when it needs them.
+- **Advice, not rules.** The guidance inside each capability is a suggestion. The model weighs it against the question and the evidence at hand.
+
+#### Architecture
+
+```
+              /mechanist:mguide light  <your research instructions>
+                           │
+                 ┌─────────▼─────────┐
+                 │  Mechanist entry  │   scientist prompt
+                 └─────────┬─────────┘
+       ┌───────────────┬───┴───────────┬────────────────┐
+       ▼               ▼               ▼                ▼
+   Mechanism        Human        Information        Model
+    methods       expertise       retrieval      consultation
+```
+
+### Pipeline Mode
+
+Pipeline Mode automatically coordinates four stages according to predefined rules.
 
 #### How It Works
 
 ```
- research question ──▶ claim ──▶ experiment ──▶ verify ──▶ iterate ──▶ findings
-                    (hypothesis)  (execution) (validation) (refinement)
+Research question → Form hypotheses → Run experiments → Verify conclusions → Iterate and improve → Scientific findings
 ```
 
 The research pipeline consists of an **orchestrator** that dispatches four sequential stages, each running in an independent sub-agent:
@@ -95,53 +118,92 @@ The research pipeline consists of an **orchestrator** that dispatches four seque
 
 All results are tracked in a **Claim Ledger** (`CLAIMS_LEDGER.md`) that records every claim's journey from hypothesis to final verdict.
 
-### Mechanist-Light
+## 🔧 Installation
 
-Mechanist Light is a lightweight version of [Mechanist](https://github.com/zjunlp/Mechanist), shipped as a Claude Code plugin. Give it a research question about the internal mechanisms of a neural network, in plain language. The base model plans and carries out the research on its own, then reports what the evidence supports, what remains uncertain, and where the limits are.
+Run these commands in Claude Code.
 
-#### Design
-
-The full Mechanist organizes research into a fixed pipeline (claim → experiment → verify → iteration), with a claims ledger, audit gates, and several rounds of external review. That process makes the work traceable, but it also hard-codes many decisions that should stay flexible.
-
-Light starts from a different premise: **today's base models are strong enough that, rather than prescribing a process, it is better to give them freedom and good resources.** So:
-
-- **No prescribed process.** There are no required stages, step types, global memory format, or experiment log files. The model decides the research route, how to split up the work, which methods to combine, and whether and how to keep records.
-- **Resources only.** The parts of the full version that proved most useful (method knowledge, practical experience, retrieval channels, and outside perspectives) are packaged as capabilities the model can call when it needs them.
-- **Advice, not rules.** The guidance inside each capability is a suggestion. The model weighs it against the question and the evidence at hand.
-
-#### Architecture
-
-```
-              /mechanist-light:mguide  <your research instructions>
-                           │
-                 ┌─────────▼─────────┐
-                 │  Mechanist entry  │   scientist prompt
-                 └─────────┬─────────┘
-       ┌───────────────┬───┴───────────┬────────────────┐
-       ▼               ▼               ▼                ▼
-   Mechanism        Human        Information        Model
-    methods       expertise       retrieval      consultation
+```text
+/plugin marketplace add zjunlp/Mechanist
+/plugin install mechanist@mechanist
+/reload-plugins
 ```
 
-The entry point is a scientist prompt that introduces four capabilities the agent can call:
+Model consultation works with any OpenAI-compatible Chat Completions API. To enable it, add the following variables to `~/.bashrc` (or `~/.zshrc`):
 
-| Capability | Directory | What it provides |
+```bash
+# --- Mechanist (Example) ---
+export LLM_API_KEY="sk-..."
+export LLM_BASE_URL="https://api.openai.com/v1"
+export LLM_MODEL="gpt-6.1-sol"
+```
+
+> [!NOTE]
+> The point of consulting another model is to bring in a different perspective, so pick a model from a different family than the base model.
+
+Replace the example values with your API key, endpoint, and model name. Save the file and restart Claude Code in a new terminal.
+
+## 🚀 Usage Guide and Examples
+
+### 1. Start Claude Code in a working directory
+
+```bash
+mkdir belief-study
+cd belief-study
+claude
+```
+
+### 2. Choose an execution mode and ask a research question
+
+**Submit an experiment**
+
+`/mechanist:mguide [light|pipeline] [research question]`
+
+| Argument | Value | If omitted |
 | --- | --- | --- |
-| Mechanism methods | `skills/mechanism-methods/` | Selection guidance, papers, API docs, and code templates for 32 methods in 11 method families |
-| Human expertise | `skills/human-expertise/` | A situation-based index and 11 notes from practice, covering phenomenon discovery, research strategy, feature selection, steering layer and strength, fine-tuning learning rates, data and evidence, answer measurement, image preprocessing, training diagnostics, and research judgment |
-| Information retrieval | `skills/information-retrieval/` | Finds and fetches papers, blog posts, GitHub projects, documentation, and other external sources, using the host's own search tools together with built-in scripts for Mechanic DB, arXiv, Semantic Scholar, DeepXiv, and Exa |
-| Model consultation | `skills/model-consultation/` | Lets the agent discuss research questions with other AI models, for example when it is unsure what to do next, or to check a claim's novelty, an experiment design, code, or conclusions. The agent decides when to use it |
+| Execution mode | With `light`, the model plans the study. With `pipeline`, it follows a predefined workflow. | Mechanist asks you to choose a mode for a new study. |
+| Research question | Describe the question in plain language and include any limits on models, data or GPU time. | Mechanist asks what you want to study. |
 
-## 🔧 Installation and Quick Start
+Both modes can investigate the same question. Choose either command below.
 
-| Edition | Installation | Quick Start |
-| --- | --- | --- |
-| Mechanist | [Installation](plugins/mechanist/README.md#-installation) | [Quick Start](plugins/mechanist/README.md#-quick-start) |
-| Mechanist-Light | [Installation](plugins/mechanist-light/README.md#-installation) | [Quick Start](plugins/mechanist-light/README.md#-quick-start) |
+```text
+/mechanist:mguide light Reproduce this paper: LLMs encode harmfulness and refusal separately
+```
+
+```text
+/mechanist:mguide pipeline Reproduce this paper: LLMs encode harmfulness and refusal separately
+```
+
+**Search for papers or trace the history of a field**
+
+These standalone requests return answers without starting an experiment.
+
+```text
+/mechanist:mguide find me papers on sparse autoencoder feature absorption in large language models
+/mechanist:mguide I'd like to know how circuit-level interpretability got to where it is today
+```
+
+### 3. Read the results
+
+In **Pipeline Mode**, open `CLAIMS_LEDGER.md` in the working directory to trace each claim back to its evidence. The following files are available for the steps that ran.
+
+| Stage | Artifact | What's inside |
+|:---|:---|:---|
+| **claim** | `idea-stage/IDEA_REPORT.md` | Ranked candidate ideas, or the behavior and claims captured from your task.md. |
+| | `refine-logs/FINAL_PROPOSAL.md` | The refined method proposal — how the claims will be tested. |
+| | `refine-logs/EXPERIMENT_PLAN.md` | Per-claim milestones: models, data, sample sizes, and success criteria. |
+| **experiment** | `refine-logs/MECHANISM_ROUTING.md` | Which interpretability method was chosen, the candidates considered, and why. |
+| | `refine-logs/EXPERIMENT_RESULTS.md` | Per-claim results, one-line headlines, and baseline verdicts (supported / not-supported). |
+| | `runs/` | Per-run code, logs, and GPU cost records for each experiment job. |
+| **verify** | `verify/VERIFY_REPORT.md` | Per-claim robustness verdicts and a cross-claim summary. |
+| | `verify/INTEGRITY_AUDIT.md` | What the honesty audits found on the original results and each swap run. |
+| **iteration** | `review-stage/AUTO_REVIEW.md` | Round-by-round review log: scores, flagged problems, and the fixes taken. |
+| | `review-stage/AUTO_ITERATION_FINAL_REPORT.md` | What changed per claim across the fix loops, with unresolved items at the end. |
+
+In **Light Mode**, read the findings and limitations in the conversation.
 
 ## 📖 Further Reading
 
-**Want to know more about Mechanist?** Read Mechanist documentation to learn: how to archive the current results and start the next round, explore advanced usage of Mechanist, learn how to write a good `task.md`, or see how the pipeline is designed.
+**Want to know more about Mechanist?** Read the Mechanist documentation for advanced usage, tips on writing effective prompts for Mechanist, and a detailed walkthrough of Pipeline Mode.
 
 **[Read Mechanist documentation →](http://mechanist.openkg.cn/docs/index.html)**
 
@@ -190,7 +252,7 @@ Many thanks to all the colleagues in the community for submitting issues and pro
 
 ## 📄 Citation
 
-If you use either edition in your research, please cite the Mechanist paper.
+If you use Mechanist in your research, please cite the Mechanist paper.
 
 ```bibtex
 @article{wang2026mechanist,

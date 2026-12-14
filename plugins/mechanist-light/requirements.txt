@@ -1,8 +1,0 @@
-# Common research dependencies; install method-specific packages as needed.
-numpy
-scipy
-scikit-learn
-matplotlib
-torch
-transformers
-datasets
