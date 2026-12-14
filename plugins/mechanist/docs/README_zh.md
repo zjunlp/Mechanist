@@ -33,9 +33,9 @@
 
 ## ⭐ 最新动态
 
-**[2026-11] 发布 Mechanist-Light。** 现在的基模已经能自己规划研究。遇到不同的问题，下一步该查什么、试什么，也可以由它自己判断。过度复杂的系统设计，反而可能约束前沿模型的能力发挥；与其规定流程，不如给它自由度和好用的资源。[Mechanist-Light](https://github.com/zjunlp/Mechanist/tree/Mechanist-Light) 因此不预设固定实验流程，而是为前沿模型提供其能力边界之外的资源：32 个机理研究方法、资深研究者的经验笔记、文献检索和外部模型咨询。
+**[2026-11] 发布 Mechanist-Light。** 现在的基模已经能自己规划研究。遇到不同的问题，下一步该查什么、试什么，也可以由它自己判断。过度复杂的系统设计，反而可能约束前沿模型的能力发挥；与其规定流程，不如给它自由度和好用的资源。[Mechanist-Light](../../mechanist-light/docs/README_zh.md) 因此不预设固定实验流程，而是为前沿模型提供其能力边界之外的资源：32 个机理研究方法、资深研究者的经验笔记、文献检索和外部模型咨询。
 
-<p align="center"><a href="https://github.com/zjunlp/Mechanist/blob/main/docs/README_zh.md"><img src="assets/mechanist-versions-zh-left.png" alt="Mechanist：结构化四阶段流程" width="50%"></a><a href="https://github.com/zjunlp/Mechanist/blob/Mechanist-Light/docs/README_zh.md"><img src="assets/mechanist-versions-zh-right.png" alt="Mechanist Light：模型主导的研究" width="50%"></a></p>
+<p align="center"><a href="README_zh.md"><img src="assets/mechanist-versions-zh-left.png" alt="Mechanist：结构化四阶段流程" width="50%"></a><a href="../../mechanist-light/docs/README_zh.md"><img src="assets/mechanist-versions-zh-right.png" alt="Mechanist Light：模型主导的研究" width="50%"></a></p>
 
 我们使用 Mechanist-Light 进行了研究：
 
@@ -180,7 +180,7 @@ Mechanist 在启动 Claude 会话时所在的 Python 环境中跑实验。若尚
 # 示例：名为 scientist 的专用 conda 环境
 conda create -n scientist python=3.11 -y
 conda activate scientist
-pip install -r <(curl -sSL https://raw.githubusercontent.com/zjunlp/Mechanist/main/requirements.txt)
+pip install -r <(curl -sSL https://raw.githubusercontent.com/zjunlp/Mechanist/main/plugins/mechanist/requirements.txt)
 ```
 
 完成以上步骤后，继续阅读[快速开始](#-快速开始)。
