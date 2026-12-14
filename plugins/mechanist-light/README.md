@@ -67,7 +67,7 @@ Point `--plugin-dir` at the `plugins/mechanist-light` directory inside the clone
 claude --plugin-dir /absolute/path/to/Mechanist/plugins/mechanist-light
 ```
 
-In the session, type `/mechanist-light:mechanist`. If skills such as `/mechanist-light:mechanist` appear, the plugin has loaded.
+In the session, type `/mechanist-light:mguide`. If skills such as `/mechanist-light:mguide` appear, the plugin has loaded.
 
 ### 3. Configure external services
 
@@ -98,7 +98,7 @@ export LLM_MODEL="gpt-6.1-sol"
 2. In the session, type the skill name followed by your research instructions:
 
    ```text
-   /mechanist-light:mechanist Investigate why Qwen3-1.7B gets stuck in repetitive reasoning. Choose methods that can tell a specific internal signal apart from general suppression of generation, work within a single-A100 budget, and explain which conclusions the evidence supports.
+   /mechanist-light:mguide Investigate why Qwen3-1.7B gets stuck in repetitive reasoning. Choose methods that can tell a specific internal signal apart from general suppression of generation, work within a single-A100 budget, and explain which conclusions the evidence supports.
    ```
 
 3. The model decides the research route, which methods to combine, and when to consult expertise or the literature. It finishes by reporting its findings, uncertainties, and limitations.
@@ -110,7 +110,7 @@ In your instructions, state the research goal, the target model, any data or res
 ## 🧩 Architecture
 
 ```
-              /mechanist-light:mechanist  <your research instructions>
+              /mechanist-light:mguide  <your research instructions>
                            │
                  ┌─────────▼─────────┐
                  │  Mechanist entry  │   scientist prompt
@@ -137,7 +137,7 @@ The entry point is a scientist prompt that introduces four capabilities the agen
 ```text
 Mechanist-Light/
 ├── skills/
-│   ├── mechanist/               # Entry point: scientist prompt
+│   ├── mguide/                  # Entry point: scientist prompt
 │   ├── mechanism-methods/       # Mechanism methods
 │   ├── human-expertise/         # Human expertise
 │   ├── information-retrieval/   # Information retrieval

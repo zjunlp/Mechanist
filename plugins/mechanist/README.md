@@ -31,18 +31,6 @@
 
 ---
 
-## ⭐ Key News
-
-**[2026-11] Mechanist-Light is out.** Today's base models can plan research on their own. Faced with a new question, they can also judge what to look up or try next. An overly complex system design may end up constraining what frontier models can do. Rather than prescribing a process, it is better to give them freedom and good resources. So [Mechanist-Light](../mechanist-light/README.md) does not preset a fixed experimental workflow. Instead, it gives frontier models resources beyond the edge of their own abilities: 32 mechanism research methods, notes from experienced researchers, literature search, and consultation with other AI models.
-
-<p align="center"><a href="https://github.com/zjunlp/Mechanist"><img src="docs/assets/mechanist-versions-left.png" alt="Mechanist: structured four-stage workflow" width="50%"></a><a href="../mechanist-light/README.md"><img src="docs/assets/mechanist-versions-right.png" alt="Mechanist Light: model-directed research" width="50%"></a></p>
-
-We used Mechanist-Light in the following study:
-
-- **[Can We See the Poison in a Model? Auditing LLMs from the Inside](http://mechanist.openkg.cn/#/research/weight-audit-poisoning)** Reading only an open-weight model's weights and activations, can Claude Opus 5.5 tell whether it has been poisoned? With Mechanist-Light, Claude got all 12 paired tests right, each pairing a safe model with a poisoned one.
-
----
-
 ## 📖 Table of Contents
 
 - [📖 Overview](#-overview)
@@ -55,7 +43,7 @@ We used Mechanist-Light in the following study:
 - [🚀 Quick Start](#-quick-start)
   - [1. Create a working directory](#1-create-a-working-directory)
   - [2. Start Claude Code](#2-start-claude-code)
-  - [3. Tell `/mguide` what you want](#3-tell-mguide-what-you-want)
+  - [3. Tell `/mechanist:mguide` what you want](#3-tell-mechanistmguide-what-you-want)
   - [4. Follow the run, then read the results](#4-follow-the-run-then-read-the-results)
 - [📖 Further Reading](#-further-reading)
 - [🏆 Contributors](#-contributors)
@@ -185,10 +173,10 @@ Once the steps above are done, proceed to [Quick Start](#-quick-start).
 
 ## 🚀 Quick Start
 
-Create a folder as working directory, start Claude Code inside it, and tell `/mguide` what you want in plain language. It works out your research requirements with you and writes `task.md` — the task spec everything downstream builds on — then starts the autonomous pipeline once you confirm. Here are the details:
+Create a folder as working directory, start Claude Code inside it, and tell `/mechanist:mguide` what you want in plain language. It works out your research requirements with you and writes `task.md` — the task spec everything downstream builds on — then starts the autonomous pipeline once you confirm. Here are the details:
 
 ```
- /mguide "what you want"
+ /mechanist:mguide "what you want"
      │   it works out your research requirements with you
      ▼
  task.md
@@ -220,9 +208,9 @@ Start Claude Code in the project root (i.e. the folder you created in step 1):
 claude --model claude-opus-4-8
 ```
 
-### 3. Tell `/mguide` what you want
+### 3. Tell `/mechanist:mguide` what you want
 
-`/mguide` is Mechanist's entry point. Type it at the Claude Code prompt and describe your task in plain language — it works out the rest with you from there.
+`/mechanist:mguide` is Mechanist's entry point. Type it at the Claude Code prompt and describe your task in plain language — it works out the rest with you from there.
 
 Here is what you can ask it to do:
 
@@ -235,7 +223,7 @@ Here is what you can ask it to do:
   Both the finding and the method are already known — re-run them faithfully at the stated scale.
 
   ```text
-  /mguide Reproduce this paper: LLMs encode harmfulness and refusal separately
+  /mechanist:mguide Reproduce this paper: LLMs encode harmfulness and refusal separately
   ```
 
 - **Validate a suspected phenomenon**  
@@ -250,14 +238,14 @@ Here is what you can ask it to do:
   Search the 14k-paper interpretability corpus, the 157M-node citation graph, and the web.
 
   ```text
-  /mguide find me papers on sparse autoencoder feature absorption in large language models
+  /mechanist:mguide find me papers on sparse autoencoder feature absorption in large language models
   ```
 
 - **See how a field developed**  
   A timeline of the key papers, turning points, debates, and open problems.
 
   ```text
-  /mguide I'd like to know how circuit-level interpretability got to where it is today
+  /mechanist:mguide I'd like to know how circuit-level interpretability got to where it is today
   ```
 
 ### 4. Follow the run, then read the results

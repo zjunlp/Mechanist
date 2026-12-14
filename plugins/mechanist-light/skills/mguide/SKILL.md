@@ -1,5 +1,5 @@
 ---
-name: mechanist
+name: mguide
 description: "Conduct autonomous mechanistic research with optional tools, human expertise, and a detailed method library."
 ---
 

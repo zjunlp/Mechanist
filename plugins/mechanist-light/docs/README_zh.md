@@ -67,7 +67,7 @@ pip install -r requirements.txt
 claude --plugin-dir /绝对路径/Mechanist/plugins/mechanist-light
 ```
 
-进入会话后输入 `/mechanist-light:mechanist`，能看到 `/mechanist-light:mechanist` 等技能，就说明本插件加载成功。
+进入会话后输入 `/mechanist-light:mguide`，能看到 `/mechanist-light:mguide` 等技能，就说明本插件加载成功。
 
 ### 3. 配置外部服务
 
@@ -98,7 +98,7 @@ export LLM_MODEL="gpt-6.1-sol"
 2. 在会话中输入技能名称，后面接上你的研究指令：
 
    ```text
-   /mechanist-light:mechanist 研究 Qwen3-1.7B 为什么会陷入重复推理。请选择能区分"特定内部信号"和"普遍生成抑制"的方法，在单卡 A100 的预算内自主推进，并说明证据支持什么结论。
+   /mechanist-light:mguide 研究 Qwen3-1.7B 为什么会陷入重复推理。请选择能区分"特定内部信号"和"普遍生成抑制"的方法，在单卡 A100 的预算内自主推进，并说明证据支持什么结论。
    ```
 
 3. 基模会自主决定研究路线、方法组合、何时查阅经验或文献等，最后汇报发现、不确定性与局限。
@@ -110,7 +110,7 @@ export LLM_MODEL="gpt-6.1-sol"
 ## 🧩 架构
 
 ```
-              /mechanist-light:mechanist  <你的研究指令>
+              /mechanist-light:mguide  <你的研究指令>
                            │
                  ┌─────────▼─────────┐
                  │   Mechanist 入口   │   科学家角色提示
@@ -136,7 +136,7 @@ export LLM_MODEL="gpt-6.1-sol"
 ```text
 Mechanist-Light/
 ├── skills/
-│   ├── mechanist/               # 入口：科学家提示词
+│   ├── mguide/                  # 入口：科学家提示词
 │   ├── mechanism-methods/       # 机理方法库
 │   ├── human-expertise/         # 人类经验库
 │   ├── information-retrieval/   # 信息检索工具

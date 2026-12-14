@@ -31,18 +31,6 @@
 
 ---
 
-## ⭐ 最新动态
-
-**[2026-11] 发布 Mechanist-Light。** 现在的基模已经能自己规划研究。遇到不同的问题，下一步该查什么、试什么，也可以由它自己判断。过度复杂的系统设计，反而可能约束前沿模型的能力发挥；与其规定流程，不如给它自由度和好用的资源。[Mechanist-Light](../../mechanist-light/docs/README_zh.md) 因此不预设固定实验流程，而是为前沿模型提供其能力边界之外的资源：32 个机理研究方法、资深研究者的经验笔记、文献检索和外部模型咨询。
-
-<p align="center"><a href="README_zh.md"><img src="assets/mechanist-versions-zh-left.png" alt="Mechanist：结构化四阶段流程" width="50%"></a><a href="../../mechanist-light/docs/README_zh.md"><img src="assets/mechanist-versions-zh-right.png" alt="Mechanist Light：模型主导的研究" width="50%"></a></p>
-
-我们使用 Mechanist-Light 进行了研究：
-
-- **[《模型风险，如何看见？让 AI 审计 AI：从参数与激活中识别隐藏的模型投毒》](http://mechanist.openkg.cn/#/research/weight-audit-poisoning?lang=zh)** 只阅读一个开源模型的权重和激活，Claude Opus 5.5 能判断它有没有被投毒吗？接入 Mechanist-Light 后，12 组配对测试中，每组各有一个安全模型和一个投毒模型，Claude 全部判断正确。
-
----
-
 ## 📖 目录
 
 - [📖 概述](#-概述)
@@ -55,7 +43,7 @@
 - [🚀 快速开始](#-快速开始)
   - [1. 创建工作目录](#1-创建工作目录)
   - [2. 启动 Claude Code](#2-启动-claude-code)
-  - [3. 把你想做的事告诉 `/mguide`](#3-把你想做的事告诉-mguide)
+  - [3. 把你想做的事告诉 `/mechanist:mguide`](#3-把你想做的事告诉-mechanistmguide)
   - [4. 跟踪运行，然后阅读结果](#4-跟踪运行然后阅读结果)
 - [📖 进一步阅读](#-进一步阅读)
 - [🏆 贡献者](#-贡献者)
@@ -189,10 +177,10 @@ pip install -r <(curl -sSL https://raw.githubusercontent.com/zjunlp/Mechanist/ma
 
 ## 🚀 快速开始
 
-创建一个文件夹作为工作目录，在其中启动 Claude Code，然后用自然语言把你想做的事告诉 `/mguide`。它会与你一起厘清研究需求，并替你写出 `task.md`——下游一切工作都以这份任务说明书为基础——待你确认后启动自主流水线。以下是具体步骤：
+创建一个文件夹作为工作目录，在其中启动 Claude Code，然后用自然语言把你想做的事告诉 `/mechanist:mguide`。它会与你一起厘清研究需求，并替你写出 `task.md`——下游一切工作都以这份任务说明书为基础——待你确认后启动自主流水线。以下是具体步骤：
 
 ```
- /mguide "你想做的事"
+ /mechanist:mguide "你想做的事"
      │   它与你一起厘清你的研究需求
      ▼
  task.md
@@ -224,9 +212,9 @@ mkdir my-experiment && cd my-experiment   # 每个研究问题对应一个目录
 claude --model claude-opus-4-8
 ```
 
-### 3. 把你想做的事告诉 `/mguide`
+### 3. 把你想做的事告诉 `/mechanist:mguide`
 
-`/mguide` 是 Mechanist 的入口。在 Claude Code 提示符下输入它，并用自然语言描述你的任务——剩下的它会与你一起厘清。
+`/mechanist:mguide` 是 Mechanist 的入口。在 Claude Code 提示符下输入它，并用自然语言描述你的任务——剩下的它会与你一起厘清。
 
 你可以让它做这些事：
 
@@ -237,7 +225,7 @@ claude --model claude-opus-4-8
 - **复现论文**  
 发现与方法均已知——按既定规模忠实复现。
   ```text
-  /mguide Reproduce this paper: LLMs encode harmfulness and refusal separately
+  /mechanist:mguide Reproduce this paper: LLMs encode harmfulness and refusal separately
   ```
 - **验证可疑现象**  
 已有具体假设，但尚无论文（或先前实验）确认。
@@ -249,12 +237,12 @@ claude --model claude-opus-4-8
 - **检索文献**  
 在 14k 篇可解释性论文语料库、157M 节点引用网络及网络资源中搜索。
   ```text
-  /mguide find me papers on sparse autoencoder feature absorption in large language models
+  /mechanist:mguide find me papers on sparse autoencoder feature absorption in large language models
   ```
 - **了解一个领域的发展**  
 关键论文、转折点、主要争论与开放问题的时间线。
   ```text
-  /mguide I'd like to know how circuit-level interpretability got to where it is today
+  /mechanist:mguide I'd like to know how circuit-level interpretability got to where it is today
   ```
 
 ### 4. 跟踪运行，然后阅读结果
