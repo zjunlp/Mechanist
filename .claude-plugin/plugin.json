@@ -13,16 +13,16 @@
     "research",
     "experiments",
     "literature-review",
-    "auto-pipeline",
+    "auto-research",
     "science"
   ],
   "skills": [
     "./skills/",
     "./skills/information-retrieval/",
-    "./skills/pipeline-skills/discovery/",
-    "./skills/pipeline-skills/experiment/",
-    "./skills/pipeline-skills/analysis/",
-    "./skills/pipeline-skills/review/",
-    "./skills/pipeline-skills/orchestration/"
+    "./skills/research-skills/discovery/",
+    "./skills/research-skills/experiment/",
+    "./skills/research-skills/analysis/",
+    "./skills/research-skills/review/",
+    "./skills/research-skills/orchestration/"
   ]
 }

@@ -42,7 +42,7 @@
 - [📖 概述](#-概述)
 - [🧩 模式](#-模式)
   - [Light 模式](#light-模式)
-  - [Pipeline 模式](#pipeline-模式)
+  - [Research 模式](#research-模式)
 - [🔧 安装](#-安装)
 - [🚀 使用指南与案例](#-使用指南与案例)
 - [📖 进一步阅读](#-进一步阅读)
@@ -65,13 +65,13 @@
 
 ## 🧩 模式
 
-Mechanist 支持两种不同的使用模式。利用 Mechanist，你可以让智能体自主安排研究（Light 模式），也可以让智能体按预设流程开展研究（Pipeline 模式）。
+Mechanist 支持两种不同的使用模式。利用 Mechanist，你可以让智能体自主安排研究（Light 模式），也可以让智能体按预设流程开展研究（Research 模式）。
 
-| | Light 模式 | Pipeline 模式 |
+| | Light 模式 | Research 模式 |
 | --- | --- | --- |
 | **研究流程** | 智能体根据研究问题制定方案，随证据调整。 | 提出假设 → 开展实验 → 验证结论 → 迭代改进。 |
 | **实验记录** | 基模自主决定是否记录、如何记录。 | 使用 `CLAIMS_LEDGER.md` 跟踪每项研究假设的验证进展。 |
-| **启动命令** | `/mechanist:mguide light` | `/mechanist:mguide pipeline` |
+| **启动命令** | `/mechanist:mguide light` | `/mechanist:mguide research` |
 
 ### Light 模式
 
@@ -98,9 +98,9 @@ Mechanist 支持两种不同的使用模式。利用 Mechanist，你可以让智
   机理方法库        人类经验库      信息检索工具   外部模型交互工具
 ```
 
-### Pipeline 模式
+### Research 模式
 
-Pipeline 模式自动按规则协调安排各个实验环节：提出假设 → 开展实验 → 验证结论 → 迭代改进。
+Research 模式自动按规则协调安排各个实验环节：提出假设 → 开展实验 → 验证结论 → 迭代改进。
 
 #### 工作流程
 
@@ -155,11 +155,11 @@ claude
 
 **提交实验任务**
 
-`/mechanist:mguide [light|pipeline] [研究问题]`
+`/mechanist:mguide [light|research] [研究问题]`
 
 | 参数 | 怎么填 | 省略后会怎样 |
 | --- | --- | --- |
-| 执行模式 | `light` 由模型自主规划，`pipeline` 按预设流程执行。 | 开始新研究时，Mechanist 会请你选择模式。 |
+| 执行模式 | `light` 由模型自主规划，`research` 按预设流程执行。 | 开始新研究时，Mechanist 会请你选择模式。 |
 | 研究问题 | 直接写出你想研究的问题，也可以注明可用的模型、数据和 GPU 时间预算。 | Mechanist 会询问你想研究什么。 |
 
 下面用同一个问题演示两种模式的用法，任选一条命令即可。
@@ -169,7 +169,7 @@ claude
 ```
 
 ```text
-/mechanist:mguide pipeline Reproduce this paper: LLMs encode harmfulness and refusal separately
+/mechanist:mguide research Reproduce this paper: LLMs encode harmfulness and refusal separately
 ```
 
 **提交文献与领域发展史检索任务**
@@ -183,7 +183,7 @@ claude
 
 ### 3. 查看结果
 
-**Pipeline 模式**下，打开研究目录中的 `CLAIMS_LEDGER.md`，即可逐条查看研究结论和对应的证据。各阶段的主要产出如下，具体文件取决于实际执行的步骤。
+**Research 模式**下，打开研究目录中的 `CLAIMS_LEDGER.md`，即可逐条查看研究结论和对应的证据。各阶段的主要产出如下，具体文件取决于实际执行的步骤。
 
 | 阶段             | 产物                                            | 内容                                 |
 | -------------- | --------------------------------------------- | ---------------------------------- |
@@ -202,7 +202,7 @@ claude
 
 ## 📖 进一步阅读
 
-**想更深入了解 Mechanist？** 阅读 Mechanist 文档，了解：Mechanist 的进阶用法、如何为 Mechanist 写好提示词，以及 Pipeline 模式的详细工作流程。
+**想更深入了解 Mechanist？** 阅读 Mechanist 文档，了解：Mechanist 的进阶用法、如何为 Mechanist 写好提示词，以及 Research 模式的详细工作流程。
 
 **[阅读 Mechanist 文档 →](http://mechanist.openkg.cn/docs/index.html)**
 

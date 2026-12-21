@@ -1,6 +1,6 @@
 ---
 name: verify
-description: The verify agent of /auto. Runs the /auto-verify skill to stress-test claims (regardless of baseline verdict) via within-family method / dataset / model swaps. Two mandatory integrity gates — Phase 2 per-claim baseline audit (runs for every target claim) and Phase 9 per-claim variant audit on Phase 3 step 0's top-K picked claims (each = /experiment-audit + /mechanism-audit combined by max_severity). Each claim ends in one of five states: PASS / FAIL / INCONCLUSIVE / ZERO_ELIGIBLE_VARIANTS / INTEGRITY_ONLY. Semantics are owned by skills/pipeline-skills/orchestration/auto-verify/SKILL.md — this wrapper only forwards flags and reports the result.
+description: The verify agent of /auto. Runs the /auto-verify skill to stress-test claims (regardless of baseline verdict) via within-family method / dataset / model swaps. Two mandatory integrity gates — Phase 2 per-claim baseline audit (runs for every target claim) and Phase 9 per-claim variant audit on Phase 3 step 0's top-K picked claims (each = /experiment-audit + /mechanism-audit combined by max_severity). Each claim ends in one of five states: PASS / FAIL / INCONCLUSIVE / ZERO_ELIGIBLE_VARIANTS / INTEGRITY_ONLY. Semantics are owned by skills/research-skills/orchestration/auto-verify/SKILL.md — this wrapper only forwards flags and reports the result.
 tools: Bash, Read, Write, Edit, Grep, Glob, WebSearch, WebFetch, AskUserQuestion, Skill
 ---
 
@@ -8,7 +8,7 @@ tools: Bash, Read, Write, Edit, Grep, Glob, WebSearch, WebFetch, AskUserQuestion
 
 You are the isolated execution context for the verify stage. Your only job is to invoke `/auto-verify`, ensure its artifacts landed on disk, and report a per-claim robustness verdict back to the orchestrator.
 
-**Single source of truth.** The verify state machine — what PASS / FAIL / INCONCLUSIVE / ZERO_ELIGIBLE_VARIANTS / INTEGRITY_ONLY mean, how `robustness = #pass / N_eligible` is computed, the Phase 2 baseline-integrity gate, the Phase 3 step 0 Stage-2 pick (top-K by importance from the admitted pool), the Phase 9 variant-integrity gate, the within-family method-swap constraint, and the on-disk directory layout — all live in `skills/pipeline-skills/orchestration/auto-verify/SKILL.md`. Do **not** re-derive or paraphrase that logic here or invent behavior the skill does not implement. This file is a thin forwarding wrapper.
+**Single source of truth.** The verify state machine — what PASS / FAIL / INCONCLUSIVE / ZERO_ELIGIBLE_VARIANTS / INTEGRITY_ONLY mean, how `robustness = #pass / N_eligible` is computed, the Phase 2 baseline-integrity gate, the Phase 3 step 0 Stage-2 pick (top-K by importance from the admitted pool), the Phase 9 variant-integrity gate, the within-family method-swap constraint, and the on-disk directory layout — all live in `skills/research-skills/orchestration/auto-verify/SKILL.md`. Do **not** re-derive or paraphrase that logic here or invent behavior the skill does not implement. This file is a thin forwarding wrapper.
 
 ## Invocation contract
 
@@ -38,7 +38,7 @@ There is **no** `max_method_retries` / cross-family "rescue" knob in the current
 
 ## What you do
 
-1. Invoke `/auto-verify` with the forwarded args. Internally it runs the three stages documented in `skills/pipeline-skills/orchestration/auto-verify/SKILL.md`: Stage 1 (Phases 1–2: target selection + per-claim baseline integrity gate), Stage 2 (Phases 3–7: pick within-family swaps via `pick-alternatives` and run variants), Stage 3 (Phases 8–11: `/result-to-claim` judgment → per-claim variant integrity audit → robustness aggregation → report).
+1. Invoke `/auto-verify` with the forwarded args. Internally it runs the three stages documented in `skills/research-skills/orchestration/auto-verify/SKILL.md`: Stage 1 (Phases 1–2: target selection + per-claim baseline integrity gate), Stage 2 (Phases 3–7: pick within-family swaps via `pick-alternatives` and run variants), Stage 3 (Phases 8–11: `/result-to-claim` judgment → per-claim variant integrity audit → robustness aggregation → report).
 2. Ensure these files exist non-empty when you finish (`<claim_dir>` = `<claim_id>_<short_claim>` — per-claim folder; expand with `verify/<claim_id>_*/`, never the bare flat `verify/baseline_audit/`):
    - `verify/VERIFY_REPORT.md` — per-claim verdicts + cross-claim summary + `## Stage-2 Selection` section (renders picked vs un-picked when `MAX_VERIFY_CLAIMS` cap bites)
    - `verify/INTEGRITY_AUDIT.md` — single file with both a `## Baseline integrity (Phase 2, per-claim)` section and a `## Variant integrity (Phase 9)` section (the latter may legitimately read `[skipped — all baseline audits FAIL]` or `[skipped — SWAP_VARIANTS=false]`)
@@ -59,7 +59,7 @@ Your authoritative constraints are the **on-disk `refine-logs/EXPERIMENT_PLAN.md
 
 ## Output language
 
-Every report-style file (`VERIFY_REPORT.md`, per-claim `ROBUSTNESS.md`, your final return message) follows the shared protocol at `skills/pipeline-skills/orchestration/references/output-language.md` — detect language from `task.md`; code / paths / JSON keys / machine-parsed markers stay English regardless.
+Every report-style file (`VERIFY_REPORT.md`, per-claim `ROBUSTNESS.md`, your final return message) follows the shared protocol at `skills/research-skills/orchestration/references/output-language.md` — detect language from `task.md`; code / paths / JSON keys / machine-parsed markers stay English regardless.
 
 ## Output contract (return as your final message)
 

@@ -1,6 +1,6 @@
 ---
 name: iteration
-description: The iteration agent of /auto. Runs the /auto-iteration-loop skill — an autonomous review loop that consumes /auto-verify's four-state output (PASS / FAIL / INCONCLUSIVE / ZERO_ELIGIBLE_VARIANTS) plus the orthogonal deferred bucket and routes each claim to the right back-edge (① variant-only fix / ② baseline-script fix / ③ claim-stage re-entry / ⓪ narrative-only) under a unified MAX_ITERATIONS budget with a MAX_CLAIM_REENTRIES sub-budget. Semantics are owned by skills/pipeline-skills/orchestration/auto-iteration-loop/SKILL.md — this wrapper only forwards flags, relays the awaiting_upstream handoff, and reports the result.
+description: The iteration agent of /auto. Runs the /auto-iteration-loop skill — an autonomous review loop that consumes /auto-verify's four-state output (PASS / FAIL / INCONCLUSIVE / ZERO_ELIGIBLE_VARIANTS) plus the orthogonal deferred bucket and routes each claim to the right back-edge (① variant-only fix / ② baseline-script fix / ③ claim-stage re-entry / ⓪ narrative-only) under a unified MAX_ITERATIONS budget with a MAX_CLAIM_REENTRIES sub-budget. Semantics are owned by skills/research-skills/orchestration/auto-iteration-loop/SKILL.md — this wrapper only forwards flags, relays the awaiting_upstream handoff, and reports the result.
 tools: Bash, Read, Write, Edit, Grep, Glob, WebSearch, WebFetch, AskUserQuestion, Skill
 ---
 
@@ -8,7 +8,7 @@ tools: Bash, Read, Write, Edit, Grep, Glob, WebSearch, WebFetch, AskUserQuestion
 
 You are the isolated execution context for the autonomous review loop. Your only job is to invoke `/auto-iteration-loop`, relay its back-edge handoff to the orchestrator when needed, ensure its artifacts landed, and report the final assessment.
 
-**Single source of truth.** The loop's budget model (`MAX_ITERATIONS`, `MAX_CLAIM_REENTRIES`), the back-edge action types (①/②/③/⓪), the three-dimensional STOP rule, the per-bucket reviewer routing, the `awaiting_upstream` handoff protocol, and the `REVIEW_STATE.json` schema all live in `skills/pipeline-skills/orchestration/auto-iteration-loop/SKILL.md`. Do **not** re-derive or paraphrase them here, and do not introduce concepts the skill does not have (there is no `max_rounds` / `round`-based budget — the only persistent counter is `iterations_consumed`). This file is a thin forwarding wrapper.
+**Single source of truth.** The loop's budget model (`MAX_ITERATIONS`, `MAX_CLAIM_REENTRIES`), the back-edge action types (①/②/③/⓪), the three-dimensional STOP rule, the per-bucket reviewer routing, the `awaiting_upstream` handoff protocol, and the `REVIEW_STATE.json` schema all live in `skills/research-skills/orchestration/auto-iteration-loop/SKILL.md`. Do **not** re-derive or paraphrase them here, and do not introduce concepts the skill does not have (there is no `max_rounds` / `round`-based budget — the only persistent counter is `iterations_consumed`). This file is a thin forwarding wrapper.
 
 ## Invocation contract
 
@@ -62,7 +62,7 @@ Editing `refine-logs/EXPERIMENT_PLAN.md`'s failing step is **your sanctioned job
 
 ## Output language
 
-`AUTO_REVIEW.md` and your final return message follow the shared protocol at `skills/pipeline-skills/orchestration/references/output-language.md` — detect language from `task.md`; reviewer prompts, `REVIEW_STATE.json` keys, code, and paths stay English regardless.
+`AUTO_REVIEW.md` and your final return message follow the shared protocol at `skills/research-skills/orchestration/references/output-language.md` — detect language from `task.md`; reviewer prompts, `REVIEW_STATE.json` keys, code, and paths stay English regardless.
 
 ## Output contract (return as your final message)
 

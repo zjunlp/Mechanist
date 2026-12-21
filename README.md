@@ -42,7 +42,7 @@ We used Mechanist in Light Mode in the following study:
 - [📖 Overview](#-overview)
 - [🧩 Modes](#-modes)
   - [Light Mode](#light-mode)
-  - [Pipeline Mode](#pipeline-mode)
+  - [Research Mode](#research-mode)
 - [🔧 Installation](#-installation)
 - [🚀 Usage Guide and Examples](#-usage-guide-and-examples)
 - [📖 Further Reading](#-further-reading)
@@ -65,13 +65,13 @@ We used Mechanist in Light Mode in the following study:
 
 ## 🧩 Modes
 
-Mechanist supports two modes. You can let the agent plan its own research (**Light Mode**) or have it follow a predefined workflow (**Pipeline Mode**).
+Mechanist supports two modes. You can let the agent plan its own research (**Light Mode**) or have it follow a predefined workflow (**Research Mode**).
 
-| | Light Mode | Pipeline Mode |
+| | Light Mode | Research Mode |
 | --- | --- | --- |
 | **Workflow** | The agent plans the investigation around the research question and adapts as evidence comes in. | Form hypotheses → Run experiments → Verify conclusions → Iterate and improve. |
 | **Experiment records** | The model decides whether and how to keep records. | The claim ledger (`CLAIMS_LEDGER.md`) tracks progress in testing each hypothesis. |
-| **Start a study** | `/mechanist:mguide light` | `/mechanist:mguide pipeline` |
+| **Start a study** | `/mechanist:mguide light` | `/mechanist:mguide research` |
 
 ### Light Mode
 
@@ -99,9 +99,9 @@ Today's base models are strong enough that, rather than prescribing a process, i
     methods       expertise       retrieval      consultation
 ```
 
-### Pipeline Mode
+### Research Mode
 
-Pipeline Mode automatically coordinates four stages according to predefined rules.
+Research Mode automatically coordinates four stages according to predefined rules.
 
 #### How It Works
 
@@ -156,11 +156,11 @@ claude
 
 **Submit an experiment**
 
-`/mechanist:mguide [light|pipeline] [research question]`
+`/mechanist:mguide [light|research] [research question]`
 
 | Argument | Value | If omitted |
 | --- | --- | --- |
-| Execution mode | With `light`, the model plans the study. With `pipeline`, it follows a predefined workflow. | Mechanist asks you to choose a mode for a new study. |
+| Execution mode | With `light`, the model plans the study. With `research`, it follows a predefined workflow. | Mechanist asks you to choose a mode for a new study. |
 | Research question | Describe the question in plain language and include any limits on models, data or GPU time. | Mechanist asks what you want to study. |
 
 Both modes can investigate the same question. Choose either command below.
@@ -170,7 +170,7 @@ Both modes can investigate the same question. Choose either command below.
 ```
 
 ```text
-/mechanist:mguide pipeline Reproduce this paper: LLMs encode harmfulness and refusal separately
+/mechanist:mguide research Reproduce this paper: LLMs encode harmfulness and refusal separately
 ```
 
 **Search for papers or trace the history of a field**
@@ -184,7 +184,7 @@ These standalone requests return answers without starting an experiment.
 
 ### 3. Read the results
 
-In **Pipeline Mode**, open `CLAIMS_LEDGER.md` in the working directory to trace each claim back to its evidence. The following files are available for the steps that ran.
+In **Research Mode**, open `CLAIMS_LEDGER.md` in the working directory to trace each claim back to its evidence. The following files are available for the steps that ran.
 
 | Stage | Artifact | What's inside |
 |:---|:---|:---|
@@ -203,7 +203,7 @@ In **Light Mode**, read the findings and limitations in the conversation.
 
 ## 📖 Further Reading
 
-**Want to know more about Mechanist?** Read the Mechanist documentation for advanced usage, tips on writing effective prompts for Mechanist, and a detailed walkthrough of Pipeline Mode.
+**Want to know more about Mechanist?** Read the Mechanist documentation for advanced usage, tips on writing effective prompts for Mechanist, and a detailed walkthrough of Research Mode.
 
 **[Read Mechanist documentation →](http://mechanist.openkg.cn/docs/index.html)**
 

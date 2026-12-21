@@ -1,6 +1,6 @@
 ---
 name: msearch
-description: "Search academic literature across local and external sources. Use for standalone surveys, Pipeline landscape reports or focused searches for alternative methods, datasets and models."
+description: "Search academic literature across local and external sources. Use for standalone surveys, Research landscape reports or focused searches for alternative methods, datasets and models."
 argument-hint: "[--pipeline-review|--focused] [query]"
 allowed-tools: Bash(*), Read, Glob, Grep, WebSearch, WebFetch, Write, Agent, AskUserQuestion, mcp__zotero__*, mcp__obsidian-vault__*
 ---
@@ -9,7 +9,7 @@ allowed-tools: Bash(*), Read, Glob, Grep, WebSearch, WebFetch, Write, Agent, Ask
 
 Parse only an explicit leading option from $ARGUMENTS. Use the remaining query and source options as $ARGUMENTS in the selected instructions.
 
-- `--pipeline-review`: follow [Pipeline literature review](../../pipeline-skills/discovery/literature-review.md) and stop after its handoff.
+- `--pipeline-review`: follow [Research literature review](../../research-skills/discovery/literature-review.md) and stop after its handoff.
 - `--focused`: use [the shared search protocol](search-protocol.md) for the requested gap only. Limit the candidate pool to six papers, return citations and evidence to the caller and skip report generation.
 - Otherwise follow the standalone steps below.
 

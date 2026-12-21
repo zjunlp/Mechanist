@@ -111,11 +111,11 @@ Present a brief summary:
 Proceeding to implementation.
 ```
 
-**Data Rules — load and check now (data design).** Must load `skills/pipeline-skills/experiment/data-rule/SKILL.md` and validate the plan's data against its four rules (provenance / splits / labels / sample-size floor). Loaded once here, it governs all data use through the rest of the workflow — unconditional, not the Phase 1.1 symptom routing. Surface any violation before proceeding.
+**Data Rules — load and check now (data design).** Must load `skills/research-skills/experiment/data-rule/SKILL.md` and validate the plan's data against its four rules (provenance / splits / labels / sample-size floor). Loaded once here, it governs all data use through the rest of the workflow — unconditional, not the Phase 1.1 symptom routing. Surface any violation before proceeding.
 
 ### Phase 1.1: Experiment-Tips Routing 
 
-Before any code is written, route the parsed plan through `/experiment-tips` — the routing entry point under `skills/pipeline-skills/experiment/experiment-tips/`. Tips encode hard-won conventions that prevent silent reproducibility / overclaim failure modes. Catching them at plan-implementation time is free; catching them after a full deploy wastes GPU hours.
+Before any code is written, route the parsed plan through `/experiment-tips` — the routing entry point under `skills/research-skills/experiment/experiment-tips/`. Tips encode hard-won conventions that prevent silent reproducibility / overclaim failure modes. Catching them at plan-implementation time is free; catching them after a full deploy wastes GPU hours.
 
 **Routing flow:**
 
@@ -299,7 +299,7 @@ When `CHOSEN_FAMILY` is **unset**, behavior is gated by `MECHANISM_ROUTING`:
 
 ### Phase 2: Implement Experiment Code
 
-**Data precondition** — every data loader / split / labeling / sample-size choice obeys the four Data Rules already loaded in Phase 1 (`skills/pipeline-skills/experiment/data-rule/SKILL.md`). Re-read that file if it has fallen out of context.
+**Data precondition** — every data loader / split / labeling / sample-size choice obeys the four Data Rules already loaded in Phase 1 (`skills/research-skills/experiment/data-rule/SKILL.md`). Re-read that file if it has fallen out of context.
 
 **Routing precondition** — `refine-logs/MECHANISM_ROUTING.md` was produced by Phase 1.5; load the committed candidate and use its listed `scripts/` and `references/` as reference material. Do not copy verbatim. If the manifest says `routing: not-applicable`, skip mechanism-specific scaffolding.
 
@@ -645,7 +645,7 @@ When writing `EXPERIMENT_TRACKER.md` and `EXPERIMENT_RESULTS.md`, the `Run` colu
 
   Do NOT ask the user for permission — just do it silently. This protocol mirrors `auto`, `auto-claim`, and `auto-iteration-loop`.
 
-- **Data Rules.** Obey `skills/pipeline-skills/experiment/data-rule/SKILL.md` (loaded in Phase 1) for all data — provenance, splits, labels, sample-size floor. Most critical: evaluation ground truth comes from the dataset, NEVER from another model's output.
+- **Data Rules.** Obey `skills/research-skills/experiment/data-rule/SKILL.md` (loaded in Phase 1) for all data — provenance, splits, labels, sample-size floor. Most critical: evaluation ground truth comes from the dataset, NEVER from another model's output.
 - **Follow the plan.** Do not invent experiments not in EXPERIMENT_PLAN.md. If you think something is missing, note it but don't add it.
 - **Sanity first.** Never deploy a full suite without verifying the sanity stage passes.
 - **Reuse existing code.** Scan the project before writing new scripts. Extend, don't duplicate.

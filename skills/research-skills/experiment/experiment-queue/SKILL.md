@@ -378,8 +378,8 @@ Then user can check anytime or wait for summary report.
 - `/run-experiment` — single experiment deployment; writes per-run `cost.json` stub
 - `/monitor-experiment` — per-run progress check + finalizes `cost.json`
 - `/auto-experiment` Phase 4 — auto-routes to this skill when a milestone declares ≥10 jobs or has `depends_on`
-- `skills/pipeline-skills/experiment/experiment-queue/scripts/queue_manager.py` (bundled) — the scheduler implementation; resolved at runtime via `$CLAUDE_SKILL_DIR/scripts`
-- `skills/pipeline-skills/experiment/experiment-queue/scripts/build_manifest.py` (bundled) — build manifest from grid spec; same resolution
+- `skills/research-skills/experiment/experiment-queue/scripts/queue_manager.py` (bundled) — the scheduler implementation; resolved at runtime via `$CLAUDE_SKILL_DIR/scripts`
+- `skills/research-skills/experiment/experiment-queue/scripts/build_manifest.py` (bundled) — build manifest from grid spec; same resolution
 
 ## Rationale / Source
 

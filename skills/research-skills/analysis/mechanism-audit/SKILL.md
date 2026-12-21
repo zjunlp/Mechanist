@@ -21,7 +21,7 @@ Each invocation scopes to one claim's runs and returns a PASS/WARN/FAIL/N/A verd
 
 **The executor (Claude) collects file paths scoped to the target claim. The external LLM reviewer reads code and judges mechanism rigor. The executor does NOT participate in the rigor judgment.**
 
-This follows the reviewer-independence check in `skills/pipeline-skills/orchestration/references/review-tracing.md` and mirrors `/experiment-audit`'s reviewer-independence pattern.
+This follows the reviewer-independence check in `skills/research-skills/orchestration/references/review-tracing.md` and mirrors `/experiment-audit`'s reviewer-independence pattern.
 
 ## Relationship to /experiment-audit
 
@@ -514,4 +514,4 @@ Check A's failure-mode catalog and audit logic are concentrated from
 
 ## Review Tracing
 
-After each `model-consultation` reviewer call, save the trace following `skills/pipeline-skills/orchestration/references/review-tracing.md`. Write files directly to `.mechanist/traces/<skill>/<date>_run<NN>/`. Respect the `--- trace:` parameter (default: `full`).
+After each `model-consultation` reviewer call, save the trace following `skills/research-skills/orchestration/references/review-tracing.md`. Write files directly to `.mechanist/traces/<skill>/<date>_run<NN>/`. Respect the `--- trace:` parameter (default: `full`).

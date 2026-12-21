@@ -13,7 +13,7 @@ You help the user move from one `/auto` round to the next in a multi-round resea
 2. **Draft** the next round's `task.md` (a starting point the user edits), with recommended `BEHAVIOR_SOURCE` / `MECHANISM` params.
 3. **Report** what you did and what the user should run next.
 
-You **read** the Global Exploration Memory (`research_memory.json`) for context and recommendations, but you **never write it** — that file is owned solely by `/auto` (see `skills/pipeline-skills/orchestration/auto/SKILL.md` → "Global Exploration Memory"). You archive the just-finished round into `rounds/round_<N>/` where `<N>` is the round number resolved in Step 1.
+You **read** the Global Exploration Memory (`research_memory.json`) for context and recommendations, but you **never write it** — that file is owned solely by `/auto` (see `skills/research-skills/orchestration/auto/SKILL.md` → "Global Exploration Memory"). You archive the just-finished round into `rounds/round_<N>/` where `<N>` is the round number resolved in Step 1.
 
 ## The two re-run intents
 

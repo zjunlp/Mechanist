@@ -230,4 +230,4 @@ This sub-skill is not meant to be called standalone often — it assumes `/auto-
 
 ## Review Tracing
 
-After each `model-consultation` reviewer call, save the trace per `skills/pipeline-skills/orchestration/references/review-tracing.md` to `.mechanist/traces/verify-pick-alternatives/<date>_run<NN>/`. Respect the `--- trace:` parameter (default: `full`).
+After each `model-consultation` reviewer call, save the trace per `skills/research-skills/orchestration/references/review-tracing.md` to `.mechanist/traces/verify-pick-alternatives/<date>_run<NN>/`. Respect the `--- trace:` parameter (default: `full`).

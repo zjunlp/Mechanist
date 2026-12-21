@@ -23,7 +23,7 @@ These are NOT intentional deception — they are failure modes of optimizing age
 
 **The executor (Claude) collects file paths scoped to the target claim. The external LLM reviewer reads code and judges integrity. The executor does NOT participate in integrity judgment.**
 
-This follows the reviewer-independence check in `skills/pipeline-skills/orchestration/references/review-tracing.md` and `skills/pipeline-skills/orchestration/references/experiment-integrity.md`.
+This follows the reviewer-independence check in `skills/research-skills/orchestration/references/review-tracing.md` and `skills/research-skills/orchestration/references/experiment-integrity.md`.
 
 ## Constants
 
@@ -319,4 +319,4 @@ Motivated by community-reported integrity issues (#57, #131) where executor agen
 
 ## Review Tracing
 
-After each `model-consultation` reviewer call, save the trace following `skills/pipeline-skills/orchestration/references/review-tracing.md`. Write files directly to `.mechanist/traces/<skill>/<date>_run<NN>/`. Respect the `--- trace:` parameter (default: `full`).
+After each `model-consultation` reviewer call, save the trace following `skills/research-skills/orchestration/references/review-tracing.md`. Write files directly to `.mechanist/traces/<skill>/<date>_run<NN>/`. Respect the `--- trace:` parameter (default: `full`).

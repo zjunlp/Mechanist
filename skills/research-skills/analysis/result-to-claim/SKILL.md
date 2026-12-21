@@ -124,7 +124,7 @@ else:
     (this does NOT block anything — pipeline continues normally)
 ```
 
-See `skills/pipeline-skills/orchestration/references/experiment-integrity.md` for the full integrity protocol.
+See `skills/research-skills/orchestration/references/experiment-integrity.md` for the full integrity protocol.
 
 ### Step 4: Route Based on Verdict
 
@@ -160,4 +160,4 @@ Covers both outright refutation AND partial / borderline support — under the b
 
 ## Review Tracing
 
-After each `model-consultation` reviewer call, save the trace following `skills/pipeline-skills/orchestration/references/review-tracing.md`. Write files directly to `.mechanist/traces/<skill>/<date>_run<NN>/`. Respect the `--- trace:` parameter (default: `full`).
+After each `model-consultation` reviewer call, save the trace following `skills/research-skills/orchestration/references/review-tracing.md`. Write files directly to `.mechanist/traces/<skill>/<date>_run<NN>/`. Respect the `--- trace:` parameter (default: `full`).

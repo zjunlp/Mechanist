@@ -2,7 +2,7 @@
 
 For `--focused`, the six-paper ceiling takes precedence over all default reading and download counts below. Return candidates directly to the caller without writing a landscape report.
 
-Use the caller's topic, scope, source options and Step 0 context. For standalone research, use the supplied query and conversation. For Pipeline, include task.md, reference summaries and prior results when available. Return ranked papers, provenance, source failures and synthesis to the caller for its output steps.
+Use the caller's topic, scope, source options and Step 0 context. For standalone research, use the supplied query and conversation. For Research mode, include task.md, reference summaries and prior results when available. Return ranked papers, provenance, source failures and synthesis to the caller for its output steps.
 
 ## Data Sources
 

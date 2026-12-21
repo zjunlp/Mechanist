@@ -109,4 +109,4 @@ Update project memory/notes with key review conclusions.
 
 ## Review Tracing
 
-After each `model-consultation` reviewer call, save the trace following `skills/pipeline-skills/orchestration/references/review-tracing.md`. Write files directly to `.mechanist/traces/<skill>/<date>_run<NN>/`. Respect the `--- trace:` parameter (default: `full`).
+After each `model-consultation` reviewer call, save the trace following `skills/research-skills/orchestration/references/review-tracing.md`. Write files directly to `.mechanist/traces/<skill>/<date>_run<NN>/`. Respect the `--- trace:` parameter (default: `full`).

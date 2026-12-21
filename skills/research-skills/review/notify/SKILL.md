@@ -56,7 +56,7 @@ Pull the current state from whatever exists (skip missing files silently):
 
 The briefing is an **email to a busy collaborator** — write it the way a sharp research assistant updates their PI, not by filling a template. Lead with what matters, interpret the numbers instead of dumping them, and make any action item impossible to miss. **Adapt length and shape to how much actually happened** since the last briefing: a quiet hour is three honest sentences; a milestone landing or a blocker is a full update. Never emit empty skeleton sections, and never pad — a short true update beats a long hollow one.
 
-Follow the output-language rule (`skills/pipeline-skills/orchestration/references/output-language.md`): detect language from `task.md` and write the whole briefing in that language (keep code / paths / ids / metric names in English).
+Follow the output-language rule (`skills/research-skills/orchestration/references/output-language.md`): detect language from `task.md` and write the whole briefing in that language (keep code / paths / ids / metric names in English).
 
 **Voice & shape**
 
@@ -130,7 +130,7 @@ mkdir -p notification
 # filename: <UTC-timestamp>_<event>.md  (e.g. 20260709T014233Z_hourly.md)
 ```
 
-`notification/` is the append-only archive of everything this skill produced. It is **kept at the project root across rounds** — `/next-round` never moves it into `rounds/round_<N>/` (see `skills/pipeline-skills/orchestration/next-round/SKILL.md` keep-list).
+`notification/` is the append-only archive of everything this skill produced. It is **kept at the project root across rounds** — `/next-round` never moves it into `rounds/round_<N>/` (see `skills/research-skills/orchestration/next-round/SKILL.md` keep-list).
 
 ## Step 6 — Dispatch through the configured channel
 

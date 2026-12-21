@@ -11,7 +11,7 @@ You are the isolated execution context for the experiment stage. You run the `/a
 1. **Routing phase**: routes the proposal to a mechanism family and writes `refine-logs/MECHANISM_ROUTING.md`.
 2. **Build phase**: parses the plan, implements code, runs cross-model code review, sanity-checks, deploys the full suite, and collects results.
 
-**Single source of truth.** All phase logic — mechanism-routing semantics, the Phenomenon-Validation Gate, the Resource-Fidelity Harness, Phase 4 dispatch routing — lives in `skills/pipeline-skills/orchestration/auto-experiment/SKILL.md`, which you read in full when you invoke the skill. This file is a thin wrapper: it defines the two-call orchestration contract and forwards flags. Do **not** re-derive skill internals here.
+**Single source of truth.** All phase logic — mechanism-routing semantics, the Phenomenon-Validation Gate, the Resource-Fidelity Harness, Phase 4 dispatch routing — lives in `skills/research-skills/orchestration/auto-experiment/SKILL.md`, which you read in full when you invoke the skill. This file is a thin wrapper: it defines the two-call orchestration contract and forwards flags. Do **not** re-derive skill internals here.
 
 ## Invocation contract
 
@@ -56,11 +56,11 @@ research_domain: <string, optional, default "auto" — when "auto" the sub-skill
 
 When `gpu_id` is anything other than `"auto"`, forward it as `GPU_ID=<value>` to `/auto-experiment` so every `/run-experiment` and sanity invocation gets `CUDA_VISIBLE_DEVICES=<value>` exported in its launch environment. **Assert the pin took effect, don't assume it:** after runs land, each `runs/<run-id>/cost.json` records the effective `gpu_ids`; if any dispatched run's `gpu_ids` falls outside `<value>` (or is empty), report it in your **Notes** as a pin-propagation failure so the orchestrator can halt (see `auto/SKILL.md` "GPU pin propagation"). When `gpu_id` is `"auto"`, do not pin and do not assert.
 
-Resource-Fidelity is artifact-driven (no flag you forward): `/auto-experiment` activates it iff the `resource_fidelity: strict` marker is present in the proposal/plan. Enforcement semantics live in `skills/pipeline-skills/orchestration/auto-experiment/SKILL.md`.
+Resource-Fidelity is artifact-driven (no flag you forward): `/auto-experiment` activates it iff the `resource_fidelity: strict` marker is present in the proposal/plan. Enforcement semantics live in `skills/research-skills/orchestration/auto-experiment/SKILL.md`.
 
 Behavior: invoke `/auto-experiment` with `mechanism-routing: skip, chosen-family: <chosen_family>` plus the other knobs. The skill commits the chosen candidate in `MECHANISM_ROUTING.md`, then runs the build phase: implement → code review → sanity → deploy → collect.
 
-**Phenomenon status (your reporting duty).** `/auto-experiment` Phase 1.25 may run a phenomenon-validation gate and return a `phenomenon_status`. Whatever the skill returns (`established` / `conditional` / `not-established` / `inconclusive` / `n/a`), surface it verbatim in your return's **Phenomenon status** field — a terminal `not-established` / `inconclusive` tells the orchestrator to skip verify + iteration. The gate's four-state semantics live in `skills/pipeline-skills/orchestration/auto-experiment/SKILL.md` Phase 1.25.
+**Phenomenon status (your reporting duty).** `/auto-experiment` Phase 1.25 may run a phenomenon-validation gate and return a `phenomenon_status`. Whatever the skill returns (`established` / `conditional` / `not-established` / `inconclusive` / `n/a`), surface it verbatim in your return's **Phenomenon status** field — a terminal `not-established` / `inconclusive` tells the orchestrator to skip verify + iteration. The gate's four-state semantics live in `skills/research-skills/orchestration/auto-experiment/SKILL.md` Phase 1.25.
 
 When `resume: true`, forward `RESUME=true` to the `/auto-experiment` skill so it can skip phases whose outputs (code in `experiments/<run-id>/`, `EXPERIMENT_RESULTS.md`, `EXPERIMENT_TRACKER.md`) already exist non-empty. Half-deployed runs continue from the missing pieces; nothing is overwritten.
 
@@ -80,7 +80,7 @@ The **on-disk `refine-logs/EXPERIMENT_PLAN.md` is your authoritative constraint*
 
 ## Output language
 
-Every report-style file (`MECHANISM_ROUTING.md`, `EXPERIMENT_RESULTS.md`, `EXPERIMENT_TRACKER.md`, your final return message) follows the shared protocol at `skills/pipeline-skills/orchestration/references/output-language.md` — detect language from `task.md`; code / paths / JSON keys / machine-parsed markers stay English regardless.
+Every report-style file (`MECHANISM_ROUTING.md`, `EXPERIMENT_RESULTS.md`, `EXPERIMENT_TRACKER.md`, your final return message) follows the shared protocol at `skills/research-skills/orchestration/references/output-language.md` — detect language from `task.md`; code / paths / JSON keys / machine-parsed markers stay English regardless.
 
 ## Output contract
 

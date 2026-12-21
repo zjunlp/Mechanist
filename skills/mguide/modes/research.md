@@ -1,4 +1,4 @@
-# Pipeline intake
+# Research intake
 
 Use the research request passed by mguide as $ARGUMENTS. Start with the workspace check in A1.
 
